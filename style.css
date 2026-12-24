@@ -1,0 +1,85 @@
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #070B14;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        /* إضاءة زرقاء شعاعية ناعمة في الخلفية */
+        .radial-blue-top {
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, rgba(7, 11, 20, 0) 68%);
+        }
+        .radial-sky-side {
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(7, 11, 20, 0) 68%);
+        }
+        /* بطاقات زرقاء داكنة بحدود أنيقة */
+        .blue-card {
+            background-color: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #1E293B;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .blue-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 14px 35px -12px rgba(59, 130, 246, 0.22);
+        }
+        /* إطار وهمي أنيق للصورة الشخصية */
+        .avatar-frame {
+            background: radial-gradient(circle at 30% 20%, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.95) 70%);
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            box-shadow: 0 20px 45px -18px rgba(59, 130, 246, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        /* حركة ظهور ناعمة للبطاقات بعد التصفية */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-slide-up {
+            animation: fadeSlideUp 0.35s ease forwards;
+        }
+        /* تنسيق شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070B14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3B82F6;
+        }
+
+
+
+        @keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin-right: 0.25rem;
+  vertical-align: middle;
+  background-color: #38BDF8;
+  border-radius: 9999px;
+  animation: cursor-blink 0.9s infinite;
+}
+
+.typewriter-cursor--done {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}

@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمود شحات | مطور واجهات خلفية (Back-End Developer)</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط Cairo و JetBrains Mono من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet" />
+
+</head>
+
+<body class="relative min-h-screen antialiased selection:bg-[#3B82F6]/30 selection:text-white">
+
+    <!-- إضاءة محيطية زرقاء هادئة -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+        <div class="radial-blue-top absolute -top-48 right-[15%] w-[650px] h-[650px] rounded-full"></div>
+        <div class="radial-sky-side absolute top-[38%] -left-44 w-[600px] h-[600px] rounded-full"></div>
+        <div class="radial-blue-top absolute -bottom-48 left-[20%] w-[560px] h-[560px] rounded-full opacity-75"></div>
+    </div>
+
+    <!-- 1. شريط التنقل العلوي الثابت (Sticky Glassmorphism Navbar) -->
+    <header id="navbar"
+        class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-[#070B14]/75 backdrop-blur-xl border-b border-[#1E293B]/70">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- الشعار / الاسم -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#3B82F6] to-[#38BDF8] flex items-center justify-center text-[#070B14] font-black text-lg shadow-lg shadow-[#3B82F6]/25 group-hover:scale-105 transition-transform">
+                    م
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-extrabold text-white leading-none">محمود شحات</span>
+                    <span class="text-[11px] font-mono text-[#38BDF8] mt-1" dir="ltr">Back-End Developer</span>
+                </div>
+            </a>
+
+            <!-- روابط التنقل لسطح المكتب -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="#hero" class="hover:text-[#38BDF8] transition-colors">الرئيسية</a>
+                <a href="#about" class="hover:text-[#38BDF8] transition-colors">عني</a>
+                <a href="#skills" class="hover:text-[#38BDF8] transition-colors">المهارات</a>
+                <a href="#projects" class="hover:text-[#38BDF8] transition-colors">المشاريع</a>
+                <a href="#contact" class="hover:text-[#38BDF8] transition-colors">تواصل معي</a>
+            </nav>
+
+            <!-- زر الإجراء (CTA) وقائمة الموبايل -->
+            <div class="flex items-center gap-3">
+                <a href="#contact"
+                    class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#3B82F6] text-white text-sm font-bold hover:bg-[#2563EB] shadow-lg shadow-[#3B82F6]/20 transition-all">
+                    ابدأ مشروعك
+                </a>
+                <button id="mobile-menu-btn" aria-label="فتح القائمة"
+                    class="md:hidden w-10 h-10 rounded-xl bg-[#0F172A] border border-[#1E293B] flex items-center justify-center text-slate-200 hover:border-[#3B82F6] hover:text-[#38BDF8] transition-colors">
+                    <i class="fa-solid fa-bars" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-[#0F172A]/95 backdrop-blur-2xl border-b border-[#1E293B] px-5 pt-3 pb-6 space-y-2">
+            <a href="#hero"
+                class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-[#1E293B]/60 hover:text-[#38BDF8] transition-colors">الرئيسية</a>
+            <a href="#about"
+                class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-[#1E293B]/60 hover:text-[#38BDF8] transition-colors">عني</a>
+            <a href="#skills"
+                class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-[#1E293B]/60 hover:text-[#38BDF8] transition-colors">المهارات</a>
+            <a href="#projects"
+                class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-[#1E293B]/60 hover:text-[#38BDF8] transition-colors">المشاريع</a>
+            <a href="#contact"
+                class="mobile-link block text-center mt-2 px-4 py-3 rounded-xl bg-[#3B82F6] text-white font-bold">تواصل
+                معي</a>
+        </div>
+    </header>
+
+
+
+
+
+    <main class="max-w-6xl mx-auto px-5 sm:px-8">
+
+
+
+
+        <!-- 2. القسم الترحيبي (Hero Section) -->
+        <section id="hero" class="min-h-[92vh] pt-32 pb-16 flex items-center">
+
+            <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- النصوص وأزرار الإجراء -->
+                <div class="lg:col-span-7 space-y-7">
+
+
+
+                    <div
+                        class="blue-card rounded-2xl px-6 py-4 mt-3 mx-auto max-w-2xl flex items-center justify-center">
+                        <span class="text-xl sm:text-2xl font-bold text-[#7DD3FC] text-center whitespace-nowrap"
+                            style="font-family: 'Amiri', 'Traditional Arabic', serif;">
+                            صَــــلِّ عَـــلَـــى الــنَّـــبِـــيِّ
+                        </span>
+                    </div>
+
+                    <!-- شارة التخصص -->
+                    <div
+                        class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#3B82F6]/10 border border-[#3B82F6]/30 text-[#38BDF8] text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-[#38BDF8] animate-pulse"></span>
+                        مطور واجهات خلفية
+                    </div>
+
+                    <!-- العنوان الرئيسي -->
+                    <h1
+                        class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.2] tracking-tight min-h-[1.3em]">
+                        <span id="typewriter-intro"></span><span id="typewriter-name"
+                            class="text-transparent bg-clip-text bg-gradient-to-l from-[#3B82F6] to-[#38BDF8]"></span><span
+                            id="typewriter-cursor" class="typewriter-cursor"></span>
+                    </h1>
+
+                    <!-- الرسالة اللي تحتها -->
+                    <p class="mt-4 text-slate-400 text-base sm:text-lg leading-relaxed min-h-[2em]">
+                        <span id="typewriter-subtitle"></span><span id="subtitle-cursor" class="typewriter-cursor"
+                            style="display: none;"></span>
+                    </p>
+
+                    <!-- أزرار الإجراء -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#projects"
+                            class="px-7 py-3.5 rounded-xl bg-[#3B82F6] text-white font-bold hover:bg-[#2563EB] shadow-lg shadow-[#3B82F6]/25 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group"></i>
+                            عرض المشاريع
+                        </a>
+                        <a href="#contact"
+                            class="px-7 py-3.5 rounded-xl bg-[#0F172A] border border-[#1E293B] text-white font-semibold hover:border-[#38BDF8] hover:text-[#38BDF8] transition-all flex items-center gap-2">
+                            <i class="fa-regular fa-paper-plane"></i>
+                            تواصل معي
+                        </a>
+                    </div>
+                </div>
+
+                <!-- مكان وهمي للصورة الشخصية مع إمكانية وضع رابط أو رفع صورة مؤقتة -->
+                <!-- مكان الصورة الشخصية -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="avatar-frame w-full max-w-sm rounded-3xl p-6 relative overflow-hidden">
+                        <div
+                            class="relative aspect-square w-full rounded-2xl bg-[#070B14] border border-[#1E293B] overflow-hidden flex items-center justify-center">
+                            <img src="image/image.jpeg" alt="محمود شحات" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مساحة الصورة / الجرافيك الهندسي الوهمي -->
+
+            </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- 3. قسم عني والمهارات (About / Skills Section) -->
+        <section id="about" class="py-20 border-t border-[#1E293B]">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-16">
+                <div class="lg:col-span-4 space-y-2">
+                    <span class="font-mono text-xs text-[#38BDF8] tracking-wider" dir="ltr">// ABOUT_ME</span>
+                    <h2 class="text-3xl font-extrabold text-white">نبذة عني</h2>
+                </div>
+                <div class="lg:col-span-8">
+                    <p class="text-slate-300 text-base sm:text-lg leading-8">
+                        مطور ويب متخصص في جانب السيرفر وقواعد البيانات (<span class="font-mono text-[#38BDF8] text-sm"
+                            dir="ltr">Back-End</span>). أعتمد في مشاريعي على بنية منظمة تسهل الصيانة والتوسع لاحقاً،
+                        وأهتم بتقديم حلول عملية واضحة وأنشاء المشاريع بـ <strong class="text-white">Laravel</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- المهارات -->
+            <div id="skills" class="pt-4">
+                <div class="mb-10 space-y-2">
+                    <span class="font-mono text-xs text-[#3B82F6] tracking-wider" dir="ltr">// SKILLS &amp;
+                        TECHNOLOGIES</span>
+                    <h2 class="text-3xl font-extrabold text-white">المهارات التقنية</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+
+                    <div class="blue-card rounded-2xl p-7 flex flex-col">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-[#38BDF8]/15 border border-[#38BDF8]/30 flex items-center justify-center text-[#38BDF8] text-xl mb-5">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">تطوير الواجهات الخلفية</h3>
+                        <p class="font-mono text-xs text-slate-400 mb-6" dir="ltr">Back-End Stack</p>
+
+                        <div class="grid grid-cols-3 gap-3 mt-auto" dir="ltr">
+                            <!-- PHP -->
+                            <div
+                                class="group rounded-xl bg-[#070B14] border border-[#777BB4]/35 hover:border-[#777BB4] hover:bg-[#777BB4]/10 p-4 flex flex-col items-center justify-center gap-2.5 transition-all">
+                                <div
+                                    class="w-11 h-11 rounded-xl bg-[#777BB4]/15 border border-[#777BB4]/35 flex items-center justify-center text-[#9499D6] text-2xl group-hover:scale-110 transition-transform">
+                                    <i class="fa-brands fa-php"></i>
+                                </div>
+                                <span class="font-mono text-xs font-semibold text-slate-200">PHP</span>
+                            </div>
+
+                            <!-- Laravel -->
+                            <div
+                                class="group rounded-xl bg-[#070B14] border border-[#FF2D20]/35 hover:border-[#FF2D20] hover:bg-[#FF2D20]/10 p-4 flex flex-col items-center justify-center gap-2.5 transition-all">
+                                <div
+                                    class="w-11 h-11 rounded-xl bg-[#FF2D20]/15 border border-[#FF2D20]/35 flex items-center justify-center text-[#FF5A4F] text-2xl group-hover:scale-110 transition-transform">
+                                    <i class="fa-brands fa-laravel"></i>
+                                </div>
+                                <span class="font-mono text-xs font-semibold text-slate-200">Laravel</span>
+                            </div>
+
+                            <!-- MySQL -->
+                            <div
+                                class="group rounded-xl bg-[#070B14] border border-[#00A8CC]/35 hover:border-[#00A8CC] hover:bg-[#00758F]/15 p-4 flex flex-col items-center justify-center gap-2.5 transition-all">
+                                <div
+                                    class="w-11 h-11 rounded-xl bg-[#00758F]/20 border border-[#00A8CC]/35 flex items-center justify-center text-[#22C3E6] text-2xl group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-database"></i>
+                                </div>
+                                <span class="font-mono text-xs font-semibold text-slate-200">MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    <!-- تطوير الواجهات الأمامية -->
+                    <div class="blue-card rounded-2xl p-7 flex flex-col">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-[#38BDF8]/15 border border-[#38BDF8]/30 flex items-center justify-center text-[#38BDF8] text-xl mb-5">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">تطوير الواجهات الأمامية</h3>
+                        <p class="font-mono text-xs text-slate-400 mb-6" dir="ltr">Front-End &amp; CMS</p>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-auto" dir="ltr">
+                            <!-- HTML5 -->
+                            <div
+                                class="group rounded-xl bg-[#070B14] border border-[#E34F26]/35 hover:border-[#E34F26] hover:bg-[#E34F26]/10 p-3.5 flex flex-col items-center justify-center gap-2 transition-all">
+                                <i
+                                    class="fa-brands fa-html5 text-2xl text-[#E34F26] group-hover:scale-110 transition-transform"></i>
+                                <span class="font-mono text-[11px] font-semibold text-slate-200">HTML5</span>
+                            </div>
+
+                            <!-- CSS3 -->
+                            <div
+                                class="group rounded-xl bg-[#070B14] border border-[#1572B6]/40 hover:border-[#26A4FF] hover:bg-[#1572B6]/15 p-3.5 flex flex-col items-center justify-center gap-2 transition-all">
+                                <i
+                                    class="fa-brands fa-css3-alt text-2xl text-[#26A4FF] group-hover:scale-110 transition-transform"></i>
+                                <span class="font-mono text-[11px] font-semibold text-slate-200">CSS3</span>
+                            </div>
+
+                            <!-- JavaScript -->
+                            <div
+                                class="group rounded-xl bg-[#070B14] border border-[#F7DF1E]/35 hover:border-[#F7DF1E] hover:bg-[#F7DF1E]/10 p-3.5 flex flex-col items-center justify-center gap-2 transition-all">
+                                <i
+                                    class="fa-brands fa-js text-2xl text-[#F7DF1E] group-hover:scale-110 transition-transform"></i>
+                                <span class="font-mono text-[11px] font-semibold text-slate-200">JavaScript</span>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <!-- مهارات عامة -->
+                    <div class="blue-card rounded-2xl p-7 flex flex-col">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-slate-800 border border-[#334155] flex items-center justify-center text-sky-300 text-xl mb-5">
+                            <i class="fa-solid fa-toolbox"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">مهارات عامة</h3>
+                        <p class="font-mono text-xs text-slate-400 mb-6" dir="ltr">General Skills &amp; Tools</p>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-auto" dir="ltr">
+                            <!-- C++ -->
+                            <div
+                                class="group rounded-xl bg-[#070B14] border border-[#00599C]/40 hover:border-[#0086D4] hover:bg-[#00599C]/15 p-3.5 flex flex-col items-center justify-center gap-2 transition-all">
+                                <span
+                                    class="font-mono text-lg font-extrabold text-[#0086D4] group-hover:scale-110 transition-transform">C++</span>
+                                <span class="font-mono text-[10px] text-slate-400">Language</span>
+                            </div>
+
+                            <!-- Git & GitHub -->
+                            <div
+                                class="group rounded-xl bg-[#070B14] border border-[#F05032]/35 hover:border-[#F05032] hover:bg-[#F05032]/10 p-3.5 flex flex-col items-center justify-center gap-2 transition-all">
+                                <div
+                                    class="flex items-center gap-1.5 text-xl group-hover:scale-110 transition-transform">
+                                    <i class="fa-brands fa-git-alt text-[#F05032]"></i>
+                                    <i class="fa-brands fa-github text-slate-200"></i>
+                                </div>
+                                <span class="font-mono text-[11px] font-semibold text-slate-200">Git &amp; GitHub</span>
+                            </div>
+
+
+                            <!-- Apache / XAMPP -->
+                            <div
+                                class="group rounded-xl bg-[#070B14] border border-[#FB7A24]/35 hover:border-[#FB7A24] hover:bg-[#FB7A24]/10 p-3.5 flex flex-col items-center justify-center gap-2 transition-all">
+                                <i
+                                    class="fa-solid fa-server text-xl text-[#FB7A24] group-hover:scale-110 transition-transform"></i>
+                                <span class="font-mono text-[11px] font-semibold text-slate-200">Apache / XAMPP</span>
+                            </div>
+
+                            <!-- Problem Solving -->
+                            <div class="group rounded-xl bg-[#070B14] border border-[#38BDF8]/35 hover:border-[#38BDF8] hover:bg-[#38BDF8]/10 p-3.5 flex flex-col items-center justify-center gap-2 transition-all col-span-2 sm:col-span-2"
+                                dir="rtl">
+                                <div class="flex items-center gap-2">
+                                    <i
+                                        class="fa-solid fa-brain text-lg text-[#38BDF8] group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-xs font-semibold text-slate-200">Problem Solving</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. قسم المشاريع (Projects Showcase) -->
+        <section id="projects" class="py-20 border-t border-[#1E293B]">
+            <div class="space-y-2">
+                <span class="font-mono text-xs text-[#38BDF8] tracking-wider" dir="ltr">// PROJECTS_SHOWCASE</span>
+                <h2 class="text-3xl font-extrabold text-white">المشاريع المختارة</h2>
+                <p class="text-slate-400 text-sm ">اضغط على أي مشروع لعرض التفاصيل الكاملة.</p>
+            </div>
+
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 my-8">
+                <!-- شبكة بطاقات المشاريع -->
+                <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+
+
+
+                    <article
+                        class="blue-card group w-full h-full rounded-2xl p-5 flex flex-col border border-[#1E293B] hover:border-[#38BDF8]/40 transition-all duration-300">
+                        <!-- صورة المشروع -->
+                        <div class="relative rounded-xl bg-[#0B1220] border border-[#1E293B] overflow-hidden mb-4">
+                            <!-- شريط نافذة مصغر -->
+                            <div
+                                class="flex items-center justify-between px-3 py-2 border-b border-[#1E293B]/80 bg-[#070B14]">
+                                <div class="flex items-center gap-1.5" dir="ltr">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F56]/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#27C93F]/80"></span>
+                                </div>
+                                <span class="font-mono text-[11px] text-slate-400" dir="ltr">>>>></span>
+                            </div>
+
+                            <!-- حاوية الصورة -->
+                            <div class="relative h-44 w-full overflow-hidden bg-[#0B1220]">
+                                <img src="image/e-commerce.jpeg" alt="معاينة منصة إدارة المبيعات والمخزون"
+                                    decoding="async" class="block w-full h-full object-cover object-top select-none"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+
+                                <!-- بديل تلقائي لو الصورة لم تُحمّل -->
+                                <div class="hidden w-full h-full items-center justify-center gap-2.5 px-3 text-center">
+                                    <i class="fa-brands fa-laravel text-2xl text-[#FF5A4F]"></i>
+                                    <span class="text-xs font-semibold text-slate-300">أضف مسار الصورة في src</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- العنوان والوصف -->
+                        <div class="flex items-start justify-between gap-2.5 mb-2">
+                            <h3
+                                class="text-lg sm:text-xl font-bold text-white group-hover:text-[#7DD3FC] transition-colors leading-snug">
+                                متجر الكتروني متكامل لببيع المنتجات
+                            </h3>
+                            <span
+                                class="shrink-0 px-2.5 py-1 rounded-full text-[10.5px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/25"
+                                dir="ltr">
+                                LIVE
+                            </span>
+                        </div>
+
+                        <p class="text-sm sm:text-[15px] text-slate-400 leading-relaxed mb-4 line-clamp-3">
+                            تطبيق ويب متكامل لإدارة المنتجات والطلبات والمستخدمين مع تقارير فورية وتنظيم مرن لقاعدة
+                            البيانات.
+                        </p>
+
+                        <!-- الوسوم والروابط -->
+                        <div class="mt-auto space-y-4">
+                            <div class="flex flex-wrap gap-2" dir="ltr">
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#070B14] border border-[#FF2D20]/35 text-[#FF5A4F] font-mono text-xs">
+                                    <i class="fa-brands fa-laravel text-[11px]"></i>
+                                    <span>Laravel</span>
+                                </span>
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#070B14] border border-[#777BB4]/35 text-[#9499D6] font-mono text-xs">
+                                    <i class="fa-brands fa-php text-[11px]"></i>
+                                    <span>PHP</span>
+                                </span>
+                                <!-- <span
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#070B14] border border-[#00A8CC]/35 text-[#22C3E6] font-mono text-xs">
+                                    <i class="fa-solid fa-database text-[11px]"></i>
+                                    <span>MySQL</span>
+                                </span> -->
+                            </div>
+
+                            <div class="flex items-center gap-2.5 pt-3.5 border-t border-[#1E293B]">
+                                <a href="e-commerc.html"
+                                    class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 border border-[#38BDF8]/35 text-[#7DD3FC] text-sm font-bold transition-colors">
+                                    <span>عرض المشروع</span>
+                                    <i class="fa-solid fa-arrow-up-left text-xs"></i>
+                                </a>
+                                <a href="#" aria-label="GitHub Repository"
+                                    class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#070B14] hover:border-slate-500 border border-[#1E293B] text-slate-300 transition-colors"
+                                    dir="ltr">
+                                    <i class="fa-brands fa-github text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+
+
+
+                    <article
+                        class="blue-card group w-full h-full rounded-2xl p-5 flex flex-col border border-[#1E293B] hover:border-[#38BDF8]/40 transition-all duration-300">
+                        <!-- صورة المشروع -->
+                        <div class="relative rounded-xl bg-[#0B1220] border border-[#1E293B] overflow-hidden mb-4">
+                            <!-- شريط نافذة مصغر -->
+                            <div
+                                class="flex items-center justify-between px-3 py-2 border-b border-[#1E293B]/80 bg-[#070B14]">
+                                <div class="flex items-center gap-1.5" dir="ltr">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F56]/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#27C93F]/80"></span>
+                                </div>
+                                <span class="font-mono text-[11px] text-slate-400" dir="ltr">>>>></span>
+                            </div>
+
+                            <!-- حاوية الصورة -->
+                            <div class="relative h-44 w-full overflow-hidden bg-[#0B1220]">
+                                <img src="image/portfolio.png" alt="معاينة منصة إدارة المبيعات والمخزون"
+                                    decoding="async" class="block w-full h-full object-cover object-top select-none"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+
+                                <!-- بديل تلقائي لو الصورة لم تُحمّل -->
+                                <div class="hidden w-full h-full items-center justify-center gap-2.5 px-3 text-center">
+                                    <i class="fa-brands fa-html5 text-2xl text-[#FF5A4F]"></i>
+                                    <span class="text-xs font-semibold text-slate-300">أضف مسار الصورة في src</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- العنوان والوصف -->
+                        <div class="flex items-start justify-between gap-2.5 mb-2">
+                            <h3
+                                class="text-lg sm:text-xl font-bold text-white group-hover:text-[#7DD3FC] transition-colors leading-snug">
+                                موقع شخصي متكامل (Portfolio)
+                            </h3>
+                            <span
+                                class="shrink-0 px-2.5 py-1 rounded-full text-[10.5px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/25"
+                                dir="ltr">
+                                LIVE
+                            </span>
+                        </div>
+
+                        <p class="text-sm sm:text-[15px] text-slate-400 leading-relaxed mb-4 line-clamp-3">
+                            موقع شخصي ثنائي اللغة لعرض المهارات التقنية ودراسات الحالة وصفحات المشاريع المستقلة بأداء
+                            واضح.
+                        </p>
+
+                        <!-- الوسوم والروابط -->
+                        <div class="mt-auto space-y-4">
+                            <div class="flex flex-wrap gap-2" dir="ltr">
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#070B14] border border-[#E34F26]/35 text-[#FF7A59] font-mono text-xs">
+                                    <i class="fa-brands fa-html5 text-[11px]"></i>
+                                    <span>HTML</span>
+                                </span>
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#070B14] border border-[#1572B6]/35 text-[#58A6FF] font-mono text-xs">
+                                    <i class="fa-brands fa-css3-alt text-[11px]"></i>
+                                    <span>CSS</span>
+                                </span>
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#070B14] border border-[#F7DF1E]/35 text-[#FDE047] font-mono text-xs">
+                                    <i class="fa-brands fa-js text-[11px]"></i>
+                                    <span>JavaScript</span>
+                                </span>
+
+                            </div>
+
+                            <div class="flex items-center gap-2.5 pt-3.5 border-t border-[#1E293B]">
+                                <a href="portfolio.html"
+                                    class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 border border-[#38BDF8]/35 text-[#7DD3FC] text-sm font-bold transition-colors">
+                                    <span>عرض المشروع</span>
+                                    <i class="fa-solid fa-arrow-up-left text-xs"></i>
+                                </a>
+                                <a href="#" aria-label="GitHub Repository"
+                                    class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#070B14] hover:border-slate-500 border border-[#1E293B] text-slate-300 transition-colors"
+                                    dir="ltr">
+                                    <i class="fa-brands fa-github text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+
+
+
+
+
+
+
+
+
+                    <article
+                        class="blue-card group w-full h-full rounded-2xl p-5 flex flex-col border border-[#1E293B] hover:border-[#38BDF8]/40 transition-all duration-300">
+                        <!-- صورة المشروع -->
+                        <div class="relative rounded-xl bg-[#0B1220] border border-[#1E293B] overflow-hidden mb-4">
+                            <!-- شريط نافذة مصغر -->
+                            <div
+                                class="flex items-center justify-between px-3 py-2 border-b border-[#1E293B]/80 bg-[#070B14]">
+                                <div class="flex items-center gap-1.5" dir="ltr">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F56]/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#27C93F]/80"></span>
+                                </div>
+                                <span class="font-mono text-[11px] text-slate-400" dir="ltr">>>>></span>
+                            </div>
+
+                            <!-- حاوية الصورة -->
+                            <div class="relative h-44 w-full overflow-hidden bg-[#0B1220]">
+                                <img src="image/matam.png" alt="معاينة منصة إدارة المبيعات والمخزون" decoding="async"
+                                    class="block w-full h-full object-cover object-top select-none"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+
+                                <!-- بديل تلقائي لو الصورة لم تُحمّل -->
+                                <div class="hidden w-full h-full items-center justify-center gap-2.5 px-3 text-center">
+                                    <i class="fa-brands fa-laravel text-2xl text-[#FF5A4F]"></i>
+                                    <span class="text-xs font-semibold text-slate-300">أضف مسار الصورة في src</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- العنوان والوصف -->
+                        <div class="flex items-start justify-between gap-2.5 mb-2">
+                            <h3
+                                class="text-lg sm:text-xl font-bold text-white group-hover:text-[#7DD3FC] transition-colors leading-snug">
+                                سيستم مطعم متكامل لإدارة الطلبات والمخزون
+                            </h3>
+                            <span
+                                class="shrink-0 px-2.5 py-1 rounded-full text-[10.5px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/25"
+                                dir="ltr">
+                                LIVE
+                            </span>
+                        </div>
+
+                        <p class="text-sm sm:text-[15px] text-slate-400 leading-relaxed mb-4 line-clamp-3">
+                            موقع مطعم بقائمة تفاعلية، حجز طاولات، وإدارة مباشرة لطلبات التوصيل.
+                        </p>
+
+                        <!-- الوسوم والروابط -->
+                        <div class="mt-auto space-y-4">
+                            <div class="flex flex-wrap gap-2" dir="ltr">
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#070B14] border border-[#FF2D20]/35 text-[#FF5A4F] font-mono text-xs">
+                                    <i class="fa-brands fa-laravel text-[11px]"></i>
+                                    <span>Laravel</span>
+                                </span>
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#070B14] border border-[#777BB4]/35 text-[#9499D6] font-mono text-xs">
+                                    <i class="fa-brands fa-php text-[11px]"></i>
+                                    <span>PHP</span>
+                                </span>
+                                <!-- <span
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#070B14] border border-[#00A8CC]/35 text-[#22C3E6] font-mono text-xs">
+                                    <i class="fa-solid fa-database text-[11px]"></i>
+                                    <span>SQLite</span>
+                                </span> -->
+                            </div>
+
+                            <div class="flex items-center gap-2.5 pt-3.5 border-t border-[#1E293B]">
+                                <a href="matam.html"
+                                    class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 border border-[#38BDF8]/35 text-[#7DD3FC] text-sm font-bold transition-colors">
+                                    <span>عرض المشروع</span>
+                                    <i class="fa-solid fa-arrow-up-left text-xs"></i>
+                                </a>
+                                <a href="#" aria-label="GitHub Repository"
+                                    class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#070B14] hover:border-slate-500 border border-[#1E293B] text-slate-300 transition-colors"
+                                    dir="ltr">
+                                    <i class="fa-brands fa-github text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+
+
+
+
+
+
+
+
+
+
+
+                </div>
+        </section>
+
+        <!-- 5. قسم التواصل (Contact Section) -->
+        <section id="contact" class="py-20 border-t border-[#1E293B]">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- معلومات التواصل وأزرار النسخ -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="space-y-2">
+                        <span class="font-mono text-xs text-[#3B82F6] tracking-wider" dir="ltr">// CONTACT</span>
+                        <h2 class="text-3xl font-extrabold text-white">تواصل معي</h2>
+                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                            إذا كان لديك مشروع أو فكرة ترغب في تنفيذها، يمكنك نسخ البريد الإلكتروني أو رابط الموقع
+                            مباشرة، أو إرسال رسالة عبر النموذج.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <!-- نسخ البريد الإلكتروني -->
+                        <div class="blue-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-[#3B82F6]/15 border border-[#3B82F6]/30 flex items-center justify-center text-[#3B82F6] shrink-0">
+                                    <i class="fa-regular fa-envelope"></i>
+                                </div>
+                                <span class="font-mono text-xs sm:text-sm text-slate-200 truncate"
+                                    dir="ltr">albdrawymhmwd92@gmail.com</span>
+                            </div>
+                            <button
+                                onclick="copyToClipboard('albdrawymhmwd92@gmail.com', 'تم نسخ البريد الإلكتروني بنجاح')"
+                                class="px-3.5 py-2 rounded-xl bg-[#070B14] border border-[#1E293B] text-xs font-semibold text-slate-200 hover:border-[#38BDF8] hover:text-[#38BDF8] transition-colors shrink-0">
+                                نسخ
+                            </button>
+                        </div>
+
+                        <!-- نسخ رابط البورتفوليو -->
+                        <div class="blue-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                </div>
+                                <span class="font-mono text-xs sm:text-sm text-slate-200 truncate"
+                                    dir="ltr">01116355820</span>
+                            </div>
+                            <a href="https://wa.me/201116355820" target="_blank"
+                                class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-semibold text-emerald-400 hover:bg-emerald-500 hover:text-white transition-colors shrink-0">
+                                تواصل
+                            </a>
+                        </div>
+
+
+
+
+                    </div>
+                </div>
+
+                <!-- نموذج التواصل التفاعلي -->
+                <div class="lg:col-span-7">
+                    <div class="blue-card rounded-2xl p-6 sm:p-8">
+                        <form id="contact-form" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name"
+                                        class="block text-sm font-medium text-slate-300 mb-2">الاسم</label>
+                                    <input type="text" id="name" placeholder="أدخل اسمك"
+                                        class="w-full px-4 py-3 rounded-xl bg-[#070B14] border border-[#1E293B] text-white placeholder-slate-500 focus:outline-none focus:border-[#3B82F6] transition-colors">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-slate-300 mb-2">البريد
+                                        الإلكتروني</label>
+                                    <input type="email" id="email" placeholder="name@example.com" dir="ltr"
+                                        class="w-full px-4 py-3 rounded-xl bg-[#070B14] border border-[#1E293B] text-white placeholder-slate-500 focus:outline-none focus:border-[#3B82F6] transition-colors text-right">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message"
+                                    class="block text-sm font-medium text-slate-300 mb-2">الرسالة</label>
+                                <textarea id="message" rows="4" placeholder="اكتب تفاصيل مشروعك أو استفسارك..."
+                                    class="w-full px-4 py-3 rounded-xl bg-[#070B14] border border-[#1E293B] text-white placeholder-slate-500 focus:outline-none focus:border-[#3B82F6] transition-colors resize-none"></textarea>
+                            </div>
+
+                            <button type="submit"
+                                class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#3B82F6] text-white font-bold hover:bg-[#2563EB] shadow-lg shadow-[#3B82F6]/20 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-paper-plane"></i>
+                                إرسال الرسالة
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 6. تذييل الصفحة البسيط (Minimal Footer) -->
+    <footer class="border-t border-[#1E293B] mt-10 py-8">
+        <div
+            class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <p>© <span id="year"></span> <strong class="text-white">محمود شحات</strong> — جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- نافذة تفاصيل المشروع (Project Detail Modal) -->
+    <div id="project-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#070B14]/80 backdrop-blur-md">
+        <div class="blue-card bg-[#0F172A] rounded-2xl max-w-xl w-full p-6 sm:p-8 relative border border-[#3B82F6]/30">
+            <button id="close-modal-btn" aria-label="إغلاق النافذة"
+                class="absolute top-5 left-5 w-9 h-9 rounded-xl bg-[#070B14] border border-[#1E293B] text-slate-300 hover:text-white hover:border-[#3B82F6] flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toast"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-xl bg-[#0F172A] border border-[#38BDF8]/50 text-white text-sm font-medium shadow-2xl flex items-center gap-2.5">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-[#38BDF8]"></i>
+        <span id="toast-text"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
