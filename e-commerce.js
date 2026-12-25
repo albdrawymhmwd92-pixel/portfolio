@@ -9,7 +9,7 @@ window.PROJECT_DETAILS = {
   role: 'Full-Stack & Laravel Developer',
   frameUrl: 'store.nextcart-demo.app',
   liveLabel: 'معاينة المتجر',
-  liveUrl: 'https://example.com/store',
+  liveUrl: 'https://e-commerc.free.nf/',
   githubUrl: 'https://github.com/example/ecommerce-store',
   subtitle:
     'متجر إلكتروني متكامل يدعم السلة الديناميكية، كوبونات الخصم، بوابات الدفع، تتبع الشحن، ولوحة تحكم لإدارة المنتجات والطلبات والمخزون.',
