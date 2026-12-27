@@ -10,7 +10,7 @@ window.PROJECT_DETAILS = {
   frameUrl: 'store.nextcart-demo.app',
   liveLabel: 'معاينة المتجر',
   liveUrl: 'https://e-commerc.free.nf/',
-  githubUrl: 'https://github.com/example/ecommerce-store',
+  githubUrl: 'https://github.com/albdrawymhmwd92-pixel/e-commerce.git',
   subtitle:
     'متجر إلكتروني متكامل يدعم السلة الديناميكية، كوبونات الخصم، بوابات الدفع، تتبع الشحن، ولوحة تحكم لإدارة المنتجات والطلبات والمخزون.',
   kpis: [
