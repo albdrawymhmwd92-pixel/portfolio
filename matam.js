@@ -10,7 +10,7 @@ window.PROJECT_DETAILS = {
   frameUrl: 'dar-shafra.restaurant',
   liveLabel: 'معاينة المطعم',
   liveUrl: '#preview-frame',
-  githubUrl: '#',
+  githubUrl: 'https://github.com/albdrawymhmwd92-pixel/Restaurant.git',
   subtitle:
     'موقع مطعم متكامل يقدّم قائمة طعام تفاعلية، حجز الطاولات، وإدارة مباشرة لطلبات التوصيل والاستلام.',
   kpis: [
