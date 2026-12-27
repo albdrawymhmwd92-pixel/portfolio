@@ -20,7 +20,12 @@ window.PROJECT_DETAILS = {
     { label: 'الواجهة', value: 'AR / EN RTL', accent: 'text-[#22C3E6]' }
   ],
   gallery: [
-    { label: 'الواجهة الرئيسية للمطعم', url: 'image/matam.png' }
+    { label: 'الواجهة الرئيسية للمطعم', url: 'image/matam.png' },
+    { label: 'الواجهة الرئيسية للمطعم', url: 'image/matam1.png' },
+    { label: 'الواجهة الرئيسية للمطعم', url: 'image/matam2.png' },
+    { label: 'الواجهة الرئيسية للمطعم', url: 'image/matam3.png' },
+    { label: 'لوحه التحكم', url: 'image/matam4.png' },
+
   ],
   highlights: [
     'واجهة عربية متجاوبة تعرض هوية المطعم والأطباق المميزة بصورة واضحة.',
