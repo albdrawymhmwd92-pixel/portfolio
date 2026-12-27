@@ -10,7 +10,7 @@ window.PROJECT_DETAILS = {
   frameUrl: 'Mahmoud Shahat · Portfolio',
   liveLabel: 'معاينة الموقع',
   liveUrl: 'https://albdrawymhmwd92-pixel.github.io/portfolio2/',
-  githubUrl: '#',
+  githubUrl: 'https://github.com/albdrawymhmwd92-pixel/portfolio2.git',
   subtitle:
     'موقع شخصي ثنائي اللغة لعرض المهارات التقنية ودراسات الحالة وصفحات المشاريع المستقلة.',
   kpis: [
