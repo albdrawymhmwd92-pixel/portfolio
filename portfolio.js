@@ -9,7 +9,7 @@ window.PROJECT_DETAILS = {
   role: 'Front-End Developer',
   frameUrl: 'Mahmoud Shahat · Portfolio',
   liveLabel: 'معاينة الموقع',
-  liveUrl: '#preview-frame',
+  liveUrl: 'https://albdrawymhmwd92-pixel.github.io/portfolio2/',
   githubUrl: '#',
   subtitle:
     'موقع شخصي ثنائي اللغة لعرض المهارات التقنية ودراسات الحالة وصفحات المشاريع المستقلة.',
